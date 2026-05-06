@@ -125,6 +125,32 @@ echo "" >> CLAUDE.md
 curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
 ```
 
+**Option C: Codex Skill**
+
+Install this repository's Codex skill globally:
+```powershell
+git clone https://github.com/0w0n2/andrej-karpathy-skills.git
+cd andrej-karpathy-skills
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\karpathy-guidelines "$env:USERPROFILE\.codex\skills\karpathy-guidelines"
+```
+
+If you already cloned this repository, run only the copy step from the repository root:
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
+Copy-Item -Recurse -Force .\skills\karpathy-guidelines "$env:USERPROFILE\.codex\skills\karpathy-guidelines"
+```
+
+Then invoke it in Codex with `$karpathy-guidelines`.
+
+Example prompts:
+```text
+Use $karpathy-guidelines while implementing this feature. Keep the change small and verify it.
+Use $karpathy-guidelines to review this diff for overengineering, unrelated edits, and missing tests.
+```
+
+For direct Codex use, a skill is the right format. Codex discovers the folder under `.codex/skills` and loads `SKILL.md`; slash commands such as `/plugin install` are Claude Code-specific.
+
 ## Using with Cursor
 
 This repository includes a committed Cursor project rule ([`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc)) so the same guidelines apply when you open the project in Cursor. See **[CURSOR.md](CURSOR.md)** for setup, using the rule in other projects, and how this relates to Claude Code.
